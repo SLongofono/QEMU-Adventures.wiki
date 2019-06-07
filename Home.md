@@ -28,7 +28,7 @@ There are two mechanisms by which the guest code is run: the Tiny Code Generator
 ## Understanding Isolation, Events, and Execution Threads
 Since qemu runs the full virtual machine in its process, it doesn't necessarily have access to the finer details of what guest processes are active and what they are doing (beyond managing its RAM and passing through instructions to the KVM).  The qemu process provides its guests a slab of RAM, the ability to execute instructions, and emulation of hardware devices.  Beyond this, it is not easy to peek inside a particular guest and see what's going on.
 
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=Hosts can't spy on guests]]
+[[https://github.com/SLongofono/QEMU-Adventures/blob/master/assets/images/qemuthreads.png|alt=Hosts can't spy on guests]]
 
 QEMU uses a hybrid architecture to manage the asynchronous, often concurrent operations to run its guests; an **event-driven** approach handles the asynchronous nature of responding to various guest requests, and a **threaded** approach allows multiple guests to be serviced simultaneously.
 
